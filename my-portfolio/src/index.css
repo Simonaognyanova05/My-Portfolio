@@ -12,7 +12,27 @@
 /* Admin edit loading and error states */
 .admin-state{min-height:55vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;color:var(--muted);font-size:13px}.admin-state i{width:34px;height:34px;border:2px solid var(--line);border-top-color:var(--violet);border-radius:50%;animation:admin-spin .75s linear infinite}.admin-state b{color:var(--text);font-size:18px}.admin-state button{padding:12px 18px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);cursor:pointer}@keyframes admin-spin{to{transform:rotate(360deg)}}
 
-.manifesto>p{white-space:pre-line}
+.manifesto-intro {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    align-items: start;
+    gap: clamp(24px, 5vw, 64px);
+}
+.manifesto-heading .kicker { margin: 0; }
+.manifesto-heading h2 { margin: 16px 0 0; font-size: clamp(34px, 4.5vw, 58px); line-height: 1.08; }
+.manifesto-description {
+    margin: 0;
+    padding-left: clamp(20px, 3vw, 40px);
+    border-left: 1px solid var(--line);
+    color: var(--muted);
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+    .manifesto-intro { grid-template-columns: minmax(0, 1fr); }
+    .manifesto-description { padding: 20px 0 0; border-top: 1px solid var(--line); border-left: 0; }
+}
 
 .hero .hero-portrait { width: 100%; aspect-ratio: .75; border-radius: 180px 180px 25px 25px; background: var(--card); }
 .hero .hero-portrait img { display: block; }

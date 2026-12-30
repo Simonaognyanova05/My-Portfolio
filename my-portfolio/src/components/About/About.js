@@ -38,9 +38,13 @@ export default function About() {
             </aside>
         </section>
         <section className="manifesto">
-            <p className="kicker">02 · WHAT I BRING</p>
-            <h2>Think with <em>curiosity.</em><br/>Create with <em>purpose.</em></h2>
-            <p>{info?.description || defaultAboutDescription}</p>
+            <div className="manifesto-intro">
+                <header className="manifesto-heading">
+                    <p className="kicker">02 · WHAT I BRING</p>
+                    <h2>Think with <em>curiosity.</em><br/>Create with <em>purpose.</em></h2>
+                </header>
+                <p className="manifesto-description">{info?.description || defaultAboutDescription}</p>
+            </div>
             <div className="skills">{skills.map(({title,description},index)=><article key={title}>{String(index+1).padStart(2,"0")}<h3>{title}</h3><small>{description}</small></article>)}</div>
         </section>
     </main>;
