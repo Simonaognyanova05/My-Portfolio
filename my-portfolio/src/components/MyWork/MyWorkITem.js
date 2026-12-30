@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import { doc, deleteDoc } from "firebase/firestore";
 import { db } from "../../config/firebaseConfig";
+import DeleteAction from "../Feedback/DeleteAction";
 
 export default function MyWorkItem({ project, index, onDelete }) {
     const { admin } = useAuth();
@@ -10,16 +11,6 @@ export default function MyWorkItem({ project, index, onDelete }) {
     const hasImage = Boolean(project.img?.trim()) && !imageFailed;
     const detailsPath = `/my-work/${encodeURIComponent(project.id)}`;
     const initials = (project.title || "Project").split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
-
-    const handleDelete = async () => {
-        if (!window.confirm("Are you sure you want to delete this project?")) return;
-        try {
-            await deleteDoc(doc(db, "projects", project.id));
-            onDelete?.();
-        } catch {
-            alert("The project could not be deleted.");
-        }
-    };
 
     const preview = <>
         {hasImage
@@ -37,6 +28,9 @@ export default function MyWorkItem({ project, index, onDelete }) {
                 <Link className="work-details-link" to={detailsPath}>View details <span aria-hidden="true">→</span></Link>
             </div>
         </div>
-        {Boolean(admin.email) && <div className="work-admin-actions"><Link to={`/editProject/${project.id}`}>Edit</Link><button onClick={handleDelete}>Delete</button></div>}
+        {Boolean(admin.email) && <div className="work-admin-actions">
+            <Link to={`/editProject/${project.id}`}>Edit</Link>
+            <DeleteAction item="Project" remove={() => deleteDoc(doc(db, "projects", project.id))} onDeleted={onDelete} />
+        </div>}
     </article>;
 }

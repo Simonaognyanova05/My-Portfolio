@@ -15,6 +15,7 @@ import EditAbout from "./components/EditAbout";
 import AdminServices from "./components/AdminServices";
 import EditProject from "./components/EditProject";
 import Messages from "./components/Messages/Messages";
+import { FeedbackProvider } from "./components/Feedback/Feedback";
 
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
     <>
 
       <AuthProvider>
+        <FeedbackProvider>
 
         <div id="page-wraper">
           <Header />
@@ -52,6 +54,7 @@ function App() {
         </div>
 
 
+        </FeedbackProvider>
       </AuthProvider>
     </>
   );
