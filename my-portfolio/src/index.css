@@ -14,5 +14,8 @@
 
 .manifesto>p{white-space:pre-line}
 
+.hero .hero-portrait { width: 100%; aspect-ratio: .75; border-radius: 180px 180px 25px 25px; background: var(--card); }
+.hero .hero-portrait img { display: block; }
+
 /* Keep the six skill cards in a clean two-row grid on desktop. */
 @media(min-width:801px){.skills article:nth-child(3n + 1){border-left:0}.skills article:nth-child(n + 4){border-top:1px solid var(--line)}}

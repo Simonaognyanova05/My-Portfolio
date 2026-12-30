@@ -4,7 +4,7 @@ import "./DetailsPage.css";
 
 export default function DetailsPage({
     title, description, image, imageAlt = title, backTo, backLabel = "Back",
-    kicker, overviewTitle = "Overview", externalLink, actions,
+    kicker, overviewTitle = "Overview", externalLink, actions, compact = false,
 }) {
     const [failedImage, setFailedImage] = useState(null);
     const showImage = Boolean(image && image !== failedImage);
@@ -17,7 +17,7 @@ export default function DetailsPage({
                 <Link className="details-back" to={backTo}><span aria-hidden="true">←</span> {backLabel}</Link>
                 {actions && <div className="details-actions">{actions}</div>}
             </div>
-            <header className={`details-hero${showImage ? " details-hero--with-image" : ""}`}>
+            <header className={`details-hero${showImage ? " details-hero--with-image" : ""}${compact ? " details-hero--compact" : ""}`}>
                 <div className="details-heading">
                     {kicker && <p className="kicker">{kicker}</p>}
                     <h1>{title}</h1>

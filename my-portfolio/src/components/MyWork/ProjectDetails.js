@@ -46,7 +46,8 @@ function ProjectDetailsContent({ projectId }) {
         image={project.img?.trim()}
         backTo="/my-work"
         backLabel="All projects"
-        kicker="03 · SELECTED WORK · PROJECT DETAILS"
+        kicker="SELECTED WORK"
+        compact
         overviewTitle="About the project"
         externalLink={/^https?:\/\//i.test(url || "") ? { href: url, label: "Visit project" } : undefined}
         actions={admin.email && <Link to={`/editProject/${encodeURIComponent(projectId)}`}>Edit project</Link>}

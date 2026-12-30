@@ -42,7 +42,8 @@ function EducationDetailsContent({ eduId }) {
         image={education.img?.trim()}
         backTo="/services"
         backLabel="All education"
-        kicker="EDUCATION · DETAILS"
+        kicker="EDUCATION"
+        compact
         overviewTitle="About this education"
         externalLink={/^https?:\/\//i.test(url || "") ? { href: url, label: "View Certificate" } : undefined}
         actions={admin.email && <Link to={`/editEdu/${encodeURIComponent(eduId)}`}>Edit entry</Link>}
