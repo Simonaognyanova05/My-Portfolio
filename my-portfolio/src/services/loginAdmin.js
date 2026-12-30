@@ -1,20 +1,24 @@
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../config/firebaseConfig";
 
+const invalidCredentials = "Incorrect email or password.";
+const messages = {
+    "auth/invalid-credential": invalidCredentials,
+    "auth/invalid-login-credentials": invalidCredentials,
+    "auth/invalid-email": invalidCredentials,
+    "auth/user-not-found": invalidCredentials,
+    "auth/wrong-password": invalidCredentials,
+    "auth/too-many-requests": "Too many sign-in attempts. Please wait and try again.",
+    "auth/network-request-failed": "Couldn’t connect. Check your internet connection and try again.",
+    "auth/operation-not-allowed": "Email and password sign-in is not enabled for this site.",
+};
+
 export async function loginAdmin(email, password) {
     try {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
-        return userCredential.user; // Връщаме само потребителя
+        return userCredential.user;
     } catch (error) {
         console.error("Firebase Auth Error Code:", error.code);
-        console.error("Firebase Auth Error Message:", error.message);
-
-        if (error.code === "auth/user-not-found") {
-            throw new Error("Потребителят не съществува!");
-        } else if (error.code === "auth/wrong-password") {
-            throw new Error("Грешна парола!");
-        } else {
-            throw new Error("Възникна грешка при влизане!");
-        }
+        throw new Error(messages[error.code] || "Couldn’t sign in. Please try again.");
     }
 }
