@@ -1,25 +1,59 @@
-/* В твоя CSS файл (или <style> тагове) */
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding-bottom: 80px;
+}
 
-/* 1. Контейнерът .row трябва да е Flex контейнер */
-.row {
+.education-card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 16px;
+    padding: clamp(20px, 3vw, 30px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--card);
+    overflow-wrap: anywhere;
+}
+
+.education-card h3 { margin: 0; font-size: clamp(17px, 2vw, 22px); line-height: 1.3; }
+.education-preview {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    max-height: 6.8em;
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.education-actions {
     display: flex;
     flex-wrap: wrap;
-    /* За да може да преминава на нов ред */
-    align-items: stretch;
-    /* Уверете се, че елементите се разтягат */
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
 }
 
-/* 2. Колоните трябва да имат 100% височина */
-.row>div {
-    /* Насочи към основния div на ServicesItem, който има клас col-md-6 */
-    /* Може да е излишно, ако .col-md-6 вече се разтяга, но е добра практика */
-    height: auto;
-    /* Позволява Flexbox да контролира височината */
+.education-actions a, .education-actions button {
+    display: inline-block;
+    padding: 8px 11px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    text-decoration: none;
+    cursor: pointer;
 }
+.education-actions .education-details-link { color: var(--violet); font-weight: 700; }
+.education-actions a:hover, .education-actions button:hover { border-color: var(--violet); }
 
-/* 3. Гарантирай, че .service-item запълва височината на колоната */
-.service-item {
-    height: 100%;
-    /* Това е ключово, за да запълни височината на .col-md-6 */
-    /* ... други стилове за service-item (border, padding и т.н.) */
+@media (max-width: 760px) {
+    .education-grid { grid-template-columns: 1fr; gap: 14px; }
 }

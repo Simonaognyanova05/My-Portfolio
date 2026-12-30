@@ -3,6 +3,7 @@ import { AuthProvider } from "./contexts/AuthContext";
 import Header from "./components/Header/Header";
 import About from "./components/About/About";
 import Services from "./components/Services/Services";
+import EducationDetails from "./components/Services/EducationDetails";
 import MyWork from "./components/MyWork/MyWork";
 import ProjectDetails from "./components/MyWork/ProjectDetails";
 import Contact from "./components/Contact";
@@ -27,6 +28,7 @@ function App() {
           <Routes>
             <Route path="/" element={<About />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/services/:eduId" element={<EducationDetails />} />
             <Route path="/my-work" element={<MyWork />} />
             <Route path="/my-work/:projectId" element={<ProjectDetails />} />
             <Route path="/contact" element={<Contact />} />

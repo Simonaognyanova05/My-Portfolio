@@ -24,7 +24,7 @@ export default function Services() {
                     <div className="line-dec"></div>
                     <span>All the courses and trainings I have completed are described here.</span>
                 </div>
-                <div className="row">
+                <div className="education-grid">
                     {edu.map(x => <ServicesItem key={x.id} education={x} />)}
                 </div>
             </div>

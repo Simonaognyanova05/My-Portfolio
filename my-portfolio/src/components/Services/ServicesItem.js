@@ -5,6 +5,7 @@ import { db } from "../../config/firebaseConfig";
 
 export default function ServicesItem({ education }) {
     const { admin } = useAuth();
+    const id = encodeURIComponent(education.id);
 
     const handleDelete = async () => {
         const confirmDelete = window.confirm("Are you sure you want to delete this education??");
@@ -19,32 +20,17 @@ export default function ServicesItem({ education }) {
             alert("Error while deleting.");
         }
     };
-    return (
-        <div className="col-md-6">
-            <div className="service-item d-flex flex-column h-100">
-                <h4>{education.subject}</h4>
-                <div className="flex-grow-1 mb-3">
-                    <p>
-                        {education.description}
-                    </p>
-                </div>
-                {
-                    Boolean(admin.email)
-                        ? <>
-                            <div className="white-button mt-auto">
-                                <Link to={`/editEdu/${education.id}`}>Edit</Link>
-                                <Link to="" onClick={handleDelete}>Delete</Link>
-                            </div>
-                        </>
-                        : education.link
-                            ? <div className="white-button mt-auto">
-                                <a href={education.link} target="_blank" rel="noopener noreferrer">
-                                    View Certificate
-                                </a>
-                            </div>
-                            : ""
-                }
-            </div>
+    return <article className="education-card">
+        <h3>{education.subject}</h3>
+        {education.description && <p className="education-preview">{education.description}</p>}
+        <div className="education-actions">
+            <Link className="education-details-link" to={`/services/${id}`} aria-label={`View details for ${education.subject}`}>
+                View details <span aria-hidden="true">→</span>
+            </Link>
+            {admin.email ? <>
+                <Link to={`/editEdu/${id}`}>Edit</Link>
+                <button type="button" onClick={handleDelete}>Delete</button>
+            </> : education.link && <a href={education.link} target="_blank" rel="noopener noreferrer">View Certificate ↗</a>}
         </div>
-    );
+    </article>;
 }
