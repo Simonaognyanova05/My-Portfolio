@@ -1,25 +1,26 @@
-/* В твоя CSS файл (или <style> тагове) */
-
-/* 1. Контейнерът .row трябва да е Flex контейнер */
-.row {
-    display: flex;
-    flex-wrap: wrap;
-    /* За да може да преминава на нов ред */
-    align-items: stretch;
-    /* Уверете се, че елементите се разтягат */
+.messages-page { padding-bottom: 80px; }
+.messages-page > .messages-shell { max-width: 860px !important; }
+.messages-heading { margin: clamp(24px, 5vw, 52px) 0 28px; }
+.messages-heading h1 { margin: 8px 0; font-size: clamp(32px, 5vw, 52px); letter-spacing: -.05em; }
+.messages-heading > p:last-child { margin: 0; color: var(--muted); line-height: 1.5; }
+.messages-list { display: grid; gap: 16px; }
+.message-card, .messages-state {
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    overflow-wrap: anywhere;
 }
-
-/* 2. Колоните трябва да имат 100% височина */
-.row>div {
-    /* Насочи към основния div на ServicesItem, който има клас col-md-6 */
-    /* Може да е излишно, ако .col-md-6 вече се разтяга, но е добра практика */
-    height: auto;
-    /* Позволява Flexbox да контролира височината */
-}
-
-/* 3. Гарантирай, че .service-item запълва височината на колоната */
-.service-item {
-    height: 100%;
-    /* Това е ключово, за да запълни височината на .col-md-6 */
-    /* ... други стилове за service-item (border, padding и т.н.) */
-}
+.messages-state { color: var(--muted); }
+.message-card-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px 18px; }
+.message-card-header > div { flex: 1 1 240px; min-width: 0; }
+.message-card-header h2 { margin: 0 0 8px; font-size: clamp(18px, 3vw, 23px); line-height: 1.25; }
+.message-card-header time { color: var(--muted); font-size: 13px; }
+.message-sender { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; color: var(--muted); font-size: 14px; }
+.message-sender strong { color: var(--violet); }
+.message-body { margin: 18px 0 0; line-height: 1.7; white-space: pre-wrap; }
+.message-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.message-actions span, .message-actions button { color: #ffb1ba; font-size: 13px; }
+.message-actions button { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: transparent; cursor: pointer; }
+.message-actions button:hover { border-color: currentColor; }
+.message-actions button:disabled { opacity: .7; cursor: wait; }
