@@ -1,5 +1,6 @@
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { signInWithEmailAndPassword, signOut } from "firebase/auth";
 import { auth } from "../config/firebaseConfig";
+import { hasAdminAccess } from "./adminAccess";
 
 const invalidCredentials = "Incorrect email or password.";
 const messages = {
@@ -14,11 +15,24 @@ const messages = {
 };
 
 export async function loginAdmin(email, password) {
+    let user;
     try {
-        const userCredential = await signInWithEmailAndPassword(auth, email, password);
-        return userCredential.user;
+        ({ user } = await signInWithEmailAndPassword(auth, email, password));
     } catch (error) {
         console.error("Firebase Auth Error Code:", error.code);
         throw new Error(messages[error.code] || "Couldn’t sign in. Please try again.");
     }
+
+    let allowed;
+    try {
+        allowed = await hasAdminAccess(user.uid);
+    } catch (error) {
+        await signOut(auth);
+        throw new Error("Couldn’t verify admin access. Please try again.");
+    }
+    if (!allowed) {
+        await signOut(auth);
+        throw new Error("This account does not have administrator access.");
+    }
+    return user;
 }

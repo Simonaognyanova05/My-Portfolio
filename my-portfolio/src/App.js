@@ -15,6 +15,7 @@ import EditAbout from "./components/EditAbout";
 import AdminServices from "./components/AdminServices";
 import EditProject from "./components/EditProject";
 import Messages from "./components/Messages/Messages";
+import RequireAdmin from "./components/RequireAdmin";
 import { FeedbackProvider } from "./components/Feedback/Feedback";
 
 
@@ -35,13 +36,15 @@ function App() {
             <Route path="/my-work/:projectId" element={<ProjectDetails />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/adminEdu" element={<AdminEdu />} />
             <Route path="/logout" element={<Logout />} />
-            <Route path="/editEdu/:eduId" element={<EditEducation />} />
-            <Route path="/editProject/:projectId" element={<EditProject />} />
-            <Route path="/editAbout" element={<EditAbout />} />
-            <Route path="/adminServices" element={<AdminServices />} />
-            <Route path="/messages" element={<Messages />} />
+            <Route element={<RequireAdmin />}>
+              <Route path="/adminEdu" element={<AdminEdu />} />
+              <Route path="/editEdu/:eduId" element={<EditEducation />} />
+              <Route path="/editProject/:projectId" element={<EditProject />} />
+              <Route path="/editAbout" element={<EditAbout />} />
+              <Route path="/adminServices" element={<AdminServices />} />
+              <Route path="/messages" element={<Messages />} />
+            </Route>
 
 
 

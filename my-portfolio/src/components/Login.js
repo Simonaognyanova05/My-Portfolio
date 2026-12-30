@@ -1,12 +1,14 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
 import { loginAdmin } from "../services/loginAdmin";
 import { useAuth } from "../contexts/AuthContext";
 import "./Login.css";
 
 export default function Login() {
-    const navigate = useNavigate();
-    const { onLoginAdmin } = useAuth();
+    const { admin } = useAuth();
+    const { state } = useLocation();
+    const from = state?.from;
+    const destination = typeof from === "string" && /^\/(?:adminEdu|adminServices|editAbout|messages|editEdu\/[^/]+|editProject\/[^/]+)$/.test(from) ? from : "/";
     const [pending, setPending] = useState(false);
     const [error, setError] = useState("");
 
@@ -18,15 +20,15 @@ export default function Login() {
         setError("");
         setPending(true);
         try {
-            const user = await loginAdmin(formData.get("email").trim(), formData.get("password"));
-            onLoginAdmin(user);
-            navigate("/", { replace: true });
+            await loginAdmin(formData.get("email").trim(), formData.get("password"));
         } catch (loginError) {
             setError(loginError.message || "Couldn’t sign in. Please try again.");
         } finally {
             setPending(false);
         }
     };
+
+    if (admin.uid && !pending) return <Navigate to={destination} replace />;
 
     return <main className="section login-page">
         <div className="container">

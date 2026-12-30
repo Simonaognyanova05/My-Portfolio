@@ -45,11 +45,11 @@ export default function Contact() {
 
                     <form className="contact-form" onSubmit={sendHandler}>
                         <div className="form-grid">
-                            <label><span>Your name</span><input name="name" type="text" placeholder="Jane Smith" autoComplete="name" required /></label>
-                            <label><span>Email address</span><input name="email" type="email" placeholder="jane@company.com" autoComplete="email" required /></label>
+                            <label><span>Your name</span><input name="name" type="text" placeholder="Jane Smith" autoComplete="name" maxLength={120} required /></label>
+                            <label><span>Email address</span><input name="email" type="email" placeholder="jane@company.com" autoComplete="email" maxLength={254} required /></label>
                         </div>
-                        <label><span>What can I help you with?</span><input name="subject" type="text" placeholder="Website, AI optimization, collaboration..." required /></label>
-                        <label><span>Tell me about your project</span><textarea name="message" rows="6" placeholder="A few details about the project, goals, and timeline..." required /></label>
+                        <label><span>What can I help you with?</span><input name="subject" type="text" placeholder="Website, AI optimization, collaboration..." maxLength={200} required /></label>
+                        <label><span>Tell me about your project</span><textarea name="message" rows="6" placeholder="A few details about the project, goals, and timeline..." maxLength={5000} required /></label>
                         <div className="form-footer">
                             <p>{status === 'success' ? '✓ Message sent successfully. I’ll be in touch soon.' : status === 'error' ? 'Something went wrong. Please email me directly.' : 'I usually reply within 1–2 business days.'}</p>
                             <button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send message ↗'}</button>

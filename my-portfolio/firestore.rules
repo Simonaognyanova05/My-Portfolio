@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    match /projects/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /education/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /aboutMe/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /messages/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if validMessage();
+
+      function validMessage() {
+        let data = request.resource.data;
+        let fields = ['name', 'email', 'subject', 'message', 'createdAt'];
+        return data.keys().hasAll(fields) && data.keys().hasOnly(fields)
+          && validText(data.name, 120)
+          && validText(data.email, 254)
+          && validText(data.subject, 200)
+          && validText(data.message, 5000)
+          && data.createdAt == request.time;
+      }
+
+      function validText(value, limit) {
+        return value is string && value.size() > 0 && value.size() <= limit;
+      }
+    }
+  }
+}

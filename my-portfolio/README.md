@@ -1,3 +1,20 @@
+# Administrator access
+
+The portfolio uses Firebase Authentication for sessions and the Firestore `admins` collection as a UID allowlist. Firebase Security Rules enforce access independently of the React route guard.
+
+To activate the rules on the live site:
+
+1. In Firebase Console, open **Authentication → Users** and copy your existing admin account’s **User UID**.
+2. In **Firestore Database → Data**, create a document at `admins/<your User UID>`. Use the exact UID as the document ID, not the email. You can add `label: "Portfolio admin"` for clarity; document existence grants access. Remove the document to revoke it. Only a trusted Firebase project operator should manage this collection.
+3. Keep a copy of the currently deployed rules. Compare them with `firestore.rules`, then publish the new rules from Firebase Console or run `firebase deploy --only firestore:rules` against the correct project. Firebase rules grant access if any matching rule allows it, so do not retain a permissive catch-all.
+4. Publish the updated Hosting build at the same time as the rules: the updated contact form uses a server timestamp required by these rules. Verify that a signed-out visitor can browse the portfolio and send a message, and that your admin account can open Messages and manage content.
+
+Run the local access checks against the demo project with:
+
+```sh
+firebase emulators:exec --only firestore,auth --project demo-portfolio "node scripts/check-firestore-rules.cjs"
+```
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

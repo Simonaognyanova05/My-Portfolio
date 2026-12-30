@@ -1,36 +1,36 @@
-import { useState, useEffect, createContext, useContext } from 'react';
+import { createContext, useContext, useEffect, useState } from "react";
+import { onAuthStateChanged } from "firebase/auth";
+import { onSnapshot } from "firebase/firestore";
+import { auth } from "../config/firebaseConfig";
+import { adminAccessRef } from "../services/adminAccess";
 
 export const AuthContext = createContext();
+const noAdmin = { uid: "", email: "" };
 
-const initialState = {
-    _id: '',
-    email: '',
-};
+export function AuthProvider({ children }) {
+    const [session, setSession] = useState({ admin: noAdmin, checking: true });
 
-export const AuthProvider = ({ children }) => {
-    const [admin, setAdmin] = useState(() => {
-        const storedAdmin = localStorage.getItem('admin');
-        return storedAdmin ? JSON.parse(storedAdmin) : initialState;
-    });
+    useEffect(() => {
+        let stopAccess = () => {};
+        const stopAuth = onAuthStateChanged(auth, (user) => {
+            stopAccess();
+            setSession({ admin: noAdmin, checking: Boolean(user) });
+            if (!user) return;
 
-    const onLoginAdmin = (authData) => {
-        setAdmin(authData);
-        localStorage.setItem('admin', JSON.stringify(authData));
-    };
+            stopAccess = onSnapshot(adminAccessRef(user.uid), { includeMetadataChanges: true }, (snapshot) => {
+                if (auth.currentUser?.uid !== user.uid) return;
+                setSession({
+                    admin: !snapshot.metadata.fromCache && snapshot.exists() ? { uid: user.uid, email: user.email } : noAdmin,
+                    checking: snapshot.metadata.fromCache,
+                });
+            }, () => {
+                if (auth.currentUser?.uid === user.uid) setSession({ admin: noAdmin, checking: false });
+            });
+        });
+        return () => { stopAuth(); stopAccess(); };
+    }, []);
 
-    const onLogoutAdmin = () => {
-        setAdmin(initialState);
-        localStorage.removeItem('admin');
-    }
-    return (
-        <AuthContext.Provider value={{ admin, onLoginAdmin, onLogoutAdmin }}>
-            {children}
-        </AuthContext.Provider>
-    );
-};
-
-export const useAuth = () => {
-    let authResult = useContext(AuthContext);
-
-    return authResult;
+    return <AuthContext.Provider value={session}>{children}</AuthContext.Provider>;
 }
+
+export const useAuth = () => useContext(AuthContext);
