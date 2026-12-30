@@ -1,7 +1,7 @@
 import { db } from '../config/firebaseConfig';
 import { doc, getDoc } from 'firebase/firestore';
 
-export async function getProjectById(id) {
+export async function getProjectById(id, { throwOnError = false } = {}) {
     try {
         const docRef = doc(db, 'projects', id);
         const docSnap = await getDoc(docRef);
@@ -13,6 +13,7 @@ export async function getProjectById(id) {
             return null;
         }
     } catch (error) {
+        if (throwOnError) throw error;
         console.error("Error while getting project with this ID:", error);
         return null;
     }

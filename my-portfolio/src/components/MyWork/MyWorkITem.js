@@ -8,7 +8,7 @@ export default function MyWorkItem({ project, index, onDelete }) {
     const { admin } = useAuth();
     const [imageFailed, setImageFailed] = useState(false);
     const hasImage = Boolean(project.img?.trim()) && !imageFailed;
-    const hasLink = Boolean(project.link?.trim());
+    const detailsPath = `/my-work/${encodeURIComponent(project.id)}`;
     const initials = (project.title || "Project").split(/\s+/).slice(0, 2).map((word) => word[0]).join("").toUpperCase();
 
     const handleDelete = async () => {
@@ -25,16 +25,17 @@ export default function MyWorkItem({ project, index, onDelete }) {
         {hasImage
             ? <img src={project.img} alt={`${project.title} preview`} loading="lazy" onError={() => setImageFailed(true)} />
             : <div className="work-image-placeholder" aria-hidden="true"><span>{initials}</span><small>PROJECT · {String(index + 1).padStart(2, "0")}</small><i>&lt;/&gt;</i></div>}
-        {hasLink && <span className="work-view-project">View project ↗</span>}
     </>;
 
     return <article className={`work-card ${hasImage ? "has-image" : "no-image"}`} style={{ '--card-index': index % 6 }}>
-        {hasLink
-            ? <a className="work-image" href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`}>{preview}</a>
-            : <div className="work-image">{preview}<span className="work-no-link">Case study</span></div>}
+        <Link className="work-image" to={detailsPath} aria-label={`View details for ${project.title}`}>{preview}</Link>
         <div className="work-card-content">
             <div className="work-card-number">{String(index + 1).padStart(2, '0')}</div>
-            <div><h2>{project.title}</h2><p>{project.description}</p></div>
+            <div>
+                <h2>{project.title}</h2>
+                <p>{project.description}</p>
+                <Link className="work-details-link" to={detailsPath}>View details <span aria-hidden="true">→</span></Link>
+            </div>
         </div>
         {Boolean(admin.email) && <div className="work-admin-actions"><Link to={`/editProject/${project.id}`}>Edit</Link><button onClick={handleDelete}>Delete</button></div>}
     </article>;

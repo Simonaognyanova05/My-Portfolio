@@ -4,6 +4,7 @@ import Header from "./components/Header/Header";
 import About from "./components/About/About";
 import Services from "./components/Services/Services";
 import MyWork from "./components/MyWork/MyWork";
+import ProjectDetails from "./components/MyWork/ProjectDetails";
 import Contact from "./components/Contact";
 import Login from "./components/Login";
 import AdminEdu from "./components/AdminEdu";
@@ -27,6 +28,7 @@ function App() {
             <Route path="/" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/my-work" element={<MyWork />} />
+            <Route path="/my-work/:projectId" element={<ProjectDetails />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
             <Route path="/adminEdu" element={<AdminEdu />} />
